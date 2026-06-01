@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-body antialiased;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer components {
+  /* Warm cream backdrop with a soft dreamy glow */
+  .bg-dreamy {
+    background:
+      radial-gradient(120% 90% at 15% 0%, #fff6ec 0%, transparent 55%),
+      radial-gradient(110% 80% at 90% 10%, #fbe4e4 0%, transparent 50%),
+      radial-gradient(120% 120% at 50% 110%, #f4e6d4 0%, transparent 60%),
+      #fbf7f0;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
+      text-base font-semibold tracking-tight transition-all duration-300
+      will-change-transform;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-ivory shadow-soft
+      hover:-translate-y-1 hover:bg-charcoal hover:shadow-soft-lg;
+  }
+
+  .btn-gold {
+    @apply btn bg-gradient-to-b from-gold-soft to-gold text-ink shadow-soft
+      hover:-translate-y-1 hover:shadow-soft-lg;
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink/15 bg-white/60 text-ink backdrop-blur
+      hover:-translate-y-1 hover:border-ink/25 hover:bg-white;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1.5
+      text-sm font-semibold tracking-wide text-gold shadow-sm ring-1 ring-gold/20;
+  }
+
+  .card {
+    @apply rounded-4xl bg-white/80 shadow-soft ring-1 ring-ink/5 backdrop-blur-sm;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

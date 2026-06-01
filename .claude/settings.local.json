@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Force C:\\\\Dev\\\\chichimio | Select-Object Name, Length; \"---NODE---\"; \\(Get-Command node -ErrorAction SilentlyContinue\\).Source; \\(Get-Command npm -ErrorAction SilentlyContinue\\).Source)",
+      "PowerShell(New-Item -ItemType Directory -Force C:\\\\Dev\\\\chichimio\\\\public)",
+      "PowerShell(Move-Item C:\\\\Dev\\\\chichimio\\\\logo.svg C:\\\\Dev\\\\chichimio\\\\public\\\\logo.svg -Force)",
+      "PowerShell(Move-Item C:\\\\Dev\\\\chichimio\\\\favicon.svg C:\\\\Dev\\\\chichimio\\\\public\\\\favicon.svg -Force)",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}
