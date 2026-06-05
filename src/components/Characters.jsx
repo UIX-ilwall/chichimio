@@ -1,5 +1,11 @@
-// 치치미오 캐릭터 일러스트 (인라인 SVG)
-// 부드러운 블랙/차콜 + 반짝이는 골드 눈. 둥글둥글 귀여운 프리미엄 톤.
+// 치치미오 캐릭터 일러스트
+//
+// ▸ CharacterFigure : 실제 일러스트(이미지)가 있으면 이미지를, 없으면 아래 임시 SVG를 렌더링.
+//   디자인팀은 src/data/characters.js 의 image 경로만 채우면 됩니다. (코드 수정 불필요)
+//
+// ▸ 아래 Chichi / Mio : 이미지가 없을 때 쓰는 임시 인라인 SVG (부드러운 차콜 + 골드 눈).
+
+import { characters } from '../data/characters.js'
 
 const goldEye = (cx, cy, r = 13) => (
   <g>
@@ -99,4 +105,27 @@ export function Mio({ className = '' }) {
       <ellipse cx="140" cy="210" rx="14" ry="11" fill="url(#bodyMio)" />
     </svg>
   )
+}
+
+// 임시 SVG 매핑 (이미지가 없을 때 사용)
+const FALLBACK_ART = { chichi: Chichi, mio: Mio }
+
+// 캐릭터 렌더러 — 이미지가 있으면 <img>, 없으면 임시 SVG
+// 사용: <CharacterFigure name="chichi" className="w-1/2 animate-float" />
+export function CharacterFigure({ name, className = '' }) {
+  const c = characters[name] || {}
+
+  if (c.image) {
+    return (
+      <img
+        src={c.image}
+        alt={c.imageAlt || c.name || name}
+        className={className}
+        loading="lazy"
+      />
+    )
+  }
+
+  const Art = FALLBACK_ART[c.fallback || name] || Chichi
+  return <Art className={className} />
 }

@@ -1,5 +1,6 @@
 import { songs, links } from './data/songs.js'
-import { Chichi, Mio } from './components/Characters.jsx'
+import { characters, characterOrder } from './data/characters.js'
+import { CharacterFigure } from './components/Characters.jsx'
 import { Star, Note, FloatingDecor } from './components/Decor.jsx'
 import SongCard from './components/SongCard.jsx'
 
@@ -81,9 +82,9 @@ function Hero() {
             {/* soft glow disc */}
             <div className="absolute inset-6 rounded-full bg-gradient-to-br from-white/80 to-cream/40 shadow-soft-lg" />
             <div className="absolute inset-0 rounded-full ring-1 ring-gold/15" />
-            {/* 캐릭터 */}
-            <Mio className="absolute bottom-2 left-0 w-1/2 animate-float-slow drop-shadow-[0_18px_24px_rgba(80,60,40,0.18)]" />
-            <Chichi className="absolute right-0 top-2 w-1/2 animate-float drop-shadow-[0_18px_24px_rgba(80,60,40,0.18)]" />
+            {/* 캐릭터 (이미지 없으면 임시 SVG 자동 표시) */}
+            <CharacterFigure name="mio" className="absolute bottom-2 left-0 w-1/2 animate-float-slow drop-shadow-[0_18px_24px_rgba(80,60,40,0.18)]" />
+            <CharacterFigure name="chichi" className="absolute right-0 top-2 w-1/2 animate-float drop-shadow-[0_18px_24px_rgba(80,60,40,0.18)]" />
             {/* sparkles */}
             <Star className="absolute right-6 top-0 animate-twinkle text-gold" size={26} />
             <Star className="absolute bottom-8 left-2 animate-twinkle text-gold-soft" size={18} />
@@ -97,21 +98,22 @@ function Hero() {
 }
 
 /* ── 2. 캐릭터 ────────────────────────────────────── */
-function CharacterCard({ Art, name, en, lines, tone }) {
+function CharacterCard({ name }) {
+  const c = characters[name]
   return (
-    <article className={`card group relative overflow-hidden p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-soft-lg`}>
-      <div className={`absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br ${tone} opacity-50 blur-2xl transition-opacity group-hover:opacity-70`} />
+    <article className="card group relative overflow-hidden p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-soft-lg">
+      <div className={`absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br ${c.tone} opacity-50 blur-2xl transition-opacity group-hover:opacity-70`} />
       <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:items-start">
         <div className="w-36 shrink-0">
-          <div className={`rounded-4xl bg-gradient-to-br ${tone} p-3 shadow-inner`}>
-            <Art className="w-full animate-float-slow" />
+          <div className={`grid aspect-square place-items-center rounded-4xl bg-gradient-to-br ${c.tone} p-3 shadow-inner`}>
+            <CharacterFigure name={name} className="w-full animate-float-slow" />
           </div>
         </div>
         <div className="text-center sm:text-left">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">{en}</p>
-          <h3 className="mt-1 font-display text-2xl font-bold text-ink">{name}</h3>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">{c.en}</p>
+          <h3 className="mt-1 font-display text-2xl font-bold text-ink">{c.name}</h3>
           <div className="mt-3 space-y-1.5 text-[15px] leading-relaxed text-ink/65">
-            {lines.map((l, i) => (
+            {c.lines.map((l, i) => (
               <p key={i}>{l}</p>
             ))}
           </div>
@@ -129,28 +131,9 @@ function Characters() {
         <h2 className="mt-5 font-display text-3xl font-bold text-ink sm:text-4xl">치치와 미오를 소개해요</h2>
       </div>
       <div className="grid gap-7 md:grid-cols-2">
-        <CharacterCard
-          Art={Chichi}
-          name="깜장 까마귀 치치"
-          en="CHICHI"
-          tone="from-[#F6E2B8] to-[#E9CB8A]"
-          lines={[
-            '호기심 많고 용감한 작은 친구.',
-            '반짝이는 황금빛 눈으로',
-            '세상의 재미있는 것들을 발견해요.',
-          ]}
-        />
-        <CharacterCard
-          Art={Mio}
-          name="깜장 고양이 미오"
-          en="MIO"
-          tone="from-[#E8DEF1] to-[#CDBFE2]"
-          lines={[
-            '조용하지만 사랑스러운 친구.',
-            '밤하늘처럼 부드러운 털과',
-            '반짝이는 눈을 가진 노래 친구예요.',
-          ]}
-        />
+        {characterOrder.map((key) => (
+          <CharacterCard key={key} name={key} />
+        ))}
       </div>
     </section>
   )
@@ -231,8 +214,8 @@ function YoutubeSection() {
       </div>
       <div className="relative mx-auto max-w-3xl px-5 text-center">
         <div className="mx-auto mb-8 flex w-fit items-center gap-4">
-          <Chichi className="w-20 animate-float" />
-          <Mio className="w-20 animate-float-slow" />
+          <CharacterFigure name="chichi" className="w-20 animate-float" />
+          <CharacterFigure name="mio" className="w-20 animate-float-slow" />
         </div>
         <span className="section-eyebrow bg-white/10 text-gold-soft ring-gold/30">
           <YoutubeIcon size={16} /> YouTube
